@@ -1,0 +1,25 @@
+{
+	"schemaVersion": 1,
+	"id": "swiftreel",
+	"version": "${version}",
+	"name": "Swift Reel",
+	"description": "Fast fishing: fish come as soon as the bobber lands and the rod reels itself in; catches still come from the game's fishing loot (modded fish, open-water treasure, Luck of the Sea, stats, Unbreaking, Mending). Câu cá nhanh: phao xuống nước là cá tới, cá cắn thì tự giật cần; đồ câu vẫn theo game.",
+	"authors": ["AloneFriend"],
+	"license": "MIT",
+	"icon": "assets/swiftreel/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["com.tranquoc.swiftreel.SwiftReel"]
+	},
+	"mixins": ["swiftreel.mixins.json"],
+	"contact": {
+		"sources": "https://github.com/tlqb5522-arch/SwiftReel",
+		"issues": "https://github.com/tlqb5522-arch/SwiftReel/issues"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": ">=${fabric_api_min}"
+	}
+}

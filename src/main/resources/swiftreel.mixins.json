@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "com.tranquoc.swiftreel.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"FishingHookAccessor",
+		"FishingHookMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

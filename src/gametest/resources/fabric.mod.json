@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "swiftreel-test",
+  "version": "1.0.0",
+  "name": "Swift Reel GameTests",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.tranquoc.swiftreel.test.SwiftReelGameTest"
+    ]
+  },
+  "depends": {
+    "swiftreel": "*"
+  }
+}
