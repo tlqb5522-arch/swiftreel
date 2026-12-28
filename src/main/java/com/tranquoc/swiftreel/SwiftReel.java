@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-// Swift Reel: câu cá nhanh. Phao xuống nước là cá tới ngay, cá cắn thì tự giật cần. Phần thưởng vẫn do game tính
+// Swift Reel: câu cá nhanh. Phao xuống nước là cá tới ngay, cá cắn thì tự giật cần rồi quăng lại. Phần thưởng vẫn do game tính
 // (bảng loot câu cá có cá của mod khác, kho báu chỉ ở nước lộ thiên, Luck of the Sea, thống kê, thành tựu, mòn cần
 // theo Unbreaking, Mending...). Chạy trên server (máy chơi không bắt buộc cài).
 // API cho mod khác (bạn đồng hành không phải người chơi nên không thả phao thật được): catchFor, waitTicks.
@@ -32,6 +32,7 @@ public class SwiftReel implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		SwiftReelConfig.load();
+		Recast.init();
 	}
 
 	// Mẻ cá của một sinh vật bất kỳ câu ở ô nước water bằng cần rod, theo đúng bảng loot câu cá của game
