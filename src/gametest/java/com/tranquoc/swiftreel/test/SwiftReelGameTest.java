@@ -35,4 +35,43 @@ public class SwiftReelGameTest {
 		}
 		helper.succeed();
 	}
+
+	// Quăng một lần: cá cắn, tự giật, tự quăng lại nhiều lần. Đổi vật phẩm trên tay thì thôi.
+	@GameTest(maxTicks = 700)
+	public void rodCastsAgainUntilPutAway(GameTestHelper helper) {
+		var level = helper.getLevel();
+		BlockPos base = helper.absolutePos(new BlockPos(0, 40, 0));
+		for (BlockPos p : BlockPos.betweenClosed(base, base.offset(12, 0, 8))) {
+			level.setBlockAndUpdate(p.below(), Blocks.STONE.defaultBlockState());
+			boolean edge = p.getX() - base.getX() < 2 || p.getX() - base.getX() == 12 || p.getZ() == base.getZ() || p.getZ() - base.getZ() == 8;
+			level.setBlockAndUpdate(p, edge ? Blocks.STONE.defaultBlockState() : Blocks.WATER.defaultBlockState());
+		}
+		var player = helper.makeMockServerPlayerInLevel();
+		player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+		player.setPos(base.getX() + 1.0, base.getY() + 1.0, base.getZ() + 4.5);
+		player.setYRot(-90.0F);
+		player.setXRot(20.0F);
+		player.setYHeadRot(-90.0F);
+		var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+		ItemStack rod = new ItemStack(Items.FISHING_ROD);
+		player.setItemInHand(hand, rod);
+		int[] casts = {0, 0};
+		var seen = new java.util.HashSet<Integer>();
+		helper.onEachTick(() -> {
+			if (player.fishing != null && seen.add(player.fishing.getId())) {
+				casts[0]++;
+			}
+		});
+		rod.use(level, player, hand);
+		helper.runAfterDelay(400, () -> {
+			helper.assertTrue(casts[0] >= 3, "Casts again by itself: " + casts[0]);
+			player.setItemInHand(hand, new ItemStack(Items.STICK));
+			casts[1] = casts[0];
+		});
+		helper.runAfterDelay(560, () -> {
+			helper.assertTrue(casts[0] == casts[1] && player.fishing == null, "Stops once the rod is put away: " + casts[0]);
+			level.getServer().getPlayerList().remove(player);
+			helper.succeed();
+		});
+	}
 }

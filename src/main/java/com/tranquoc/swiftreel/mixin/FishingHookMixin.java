@@ -1,5 +1,6 @@
 package com.tranquoc.swiftreel.mixin;
 
+import com.tranquoc.swiftreel.Recast;
 import com.tranquoc.swiftreel.SwiftReelConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -82,5 +83,8 @@ public abstract class FishingHookMixin {
 				SoundSource.NEUTRAL, 1.0F, 0.4F / (owner.level().getRandom().nextFloat() * 0.4F + 0.8F));
 		rod.causeUseVibration(owner, GameEvent.ITEM_INTERACT_FINISH);
 		owner.swing(hand, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
+		if (owner instanceof ServerPlayer player) {
+			Recast.after(player, hand); // hẹn quăng lại
+		}
 	}
 }

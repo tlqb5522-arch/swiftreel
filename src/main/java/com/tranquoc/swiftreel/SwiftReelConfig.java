@@ -24,6 +24,10 @@ public class SwiftReelConfig {
 	public boolean autoReel = true;
 	// Giật cần sau khi cá cắn chừng này tick, để thấy phao chìm. Cá nhả mồi sau 1–2 giây nên đừng để quá 15.
 	public int reelDelayTicks = 6;
+	// Tự giật xong thì tự quăng lại. Đổi vật phẩm trên tay, ngồi xổm, quay đi hoặc đi chỗ khác là thôi.
+	public boolean autoRecast = true;
+	// Giật xong chừng này tick thì quăng lại, để cá kịp bay về tay.
+	public int recastDelayTicks = 20;
 	// Chế độ Sáng tạo cũng câu nhanh.
 	public boolean inCreative = true;
 	// API cho mod khác (bạn đồng hành Soulfellow): thời gian chờ cá cắn tối đa của com, tính bằng tick.
