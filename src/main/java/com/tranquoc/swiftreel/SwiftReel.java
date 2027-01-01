@@ -3,6 +3,7 @@ package com.tranquoc.swiftreel;
 import com.tranquoc.swiftreel.mixin.FishingHookAccessor;
 import java.util.List;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -32,6 +33,7 @@ public class SwiftReel implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		SwiftReelConfig.load();
+		ServerLifecycleEvents.SERVER_STARTING.register(server -> SwiftReelConfig.load()); // vào lại thế giới là đọc lại cấu hình
 		Recast.init();
 	}
 
